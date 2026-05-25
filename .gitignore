@@ -1,0 +1,74 @@
+## User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Re]leases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bbin/
+obj/
+bin/
+ModelResolutionCache/
+_UpgradeReport_Files/
+Backup*/
+
+## OS-generated files
+.DS_Store
+Thumbs.db
+
+## Tooling and IDEs
+# Visual Studio
+.vs/
+# Rider
+.idea/
+*.sln.iml
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+## NuGet Packages
+*.nuget.props
+*.nuget.targets
+# Restore artifacts
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Crash dumps and logs
+*.log
+*.crash
+*.stackdump
+
+## Secret / Local Configuration
+appsettings.Development.json
+appsettings.Local.json
+*.pem
+*.pfx
+
+## Frontend Libraries & Bundles
+# Client-side libraries installed via LibMan, Bower, or npm
+**/wwwroot/lib/
+
+# Bundled and minified outputs (JS/CSS)
+**/wwwroot/css/*.min.css
+**/wwwroot/js/*.min.js
+*.bundle.js
+*.bundle.min.js
+*.bundle.css
+*.bundle.min.css
+
+# Node / npm dependencies (if using modern JS tooling)
+node_modules/

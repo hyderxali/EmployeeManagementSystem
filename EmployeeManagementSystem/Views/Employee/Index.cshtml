@@ -1,0 +1,130 @@
+﻿@model EmployeeManagementSystem.ViewModels.PaginatedList<EmployeeManagementSystem.Models.Employee>
+@{
+    ViewData["Title"] = "Employees List";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold text-dark">Employee Management</h2>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Create" class="btn btn-primary rounded-pill px-4 shadow-sm">+ Add Employee</a>
+        }
+    </div>
+
+    <form asp-action="Index" method="get" class="mb-4">
+        <div class="input-group shadow-sm rounded-pill overflow-hidden bg-white p-1" style="border: 1px solid #ced4da;">
+            <input type="text" name="searchTerm" class="form-control border-0 px-3" placeholder="Search by name or department..." value="@ViewBag.SearchTerm" style="box-shadow: none;" />
+            <button type="submit" class="btn btn-dark rounded-pill px-4">Search</button>
+            <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-3 border-0 d-flex align-items-center">Reset</a>
+        </div>
+    </form>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            @if (!string.IsNullOrWhiteSpace(ViewBag.SearchTerm))
+            {
+                <span class="text-muted">
+                    Search results for "<strong class="text-dark">@ViewBag.SearchTerm</strong>":
+                    <span class="badge bg-primary rounded-pill px-3">Records Found: @Model.TotalCount</span>
+                </span>
+            }
+            else
+            {
+                <span class="text-muted">
+                    Total Registered Employees: <span class="badge bg-secondary rounded-pill px-3">@Model.TotalCount</span>
+                </span>
+            }
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-3 overflow-hidden bg-white">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th class="ps-4">Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Status</th>
+                    <th class="pe-4">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted fs-5">No employees found.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-semibold">@item.FullName</td>
+                            <td>@item.Email</td>
+                            <td><span class="badge bg-light text-dark border px-2 py-1">@item.Department</span></td>
+                            <td>@item.Designation</td>
+                            <td>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <form asp-action="ToggleStatus" asp-route-id="@item.Id" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <div class="form-check form-switch d-inline-block align-middle mb-0">
+                                            <input class="form-check-input style-pointer" type="checkbox"
+                                                   @(item.IsActive ? "checked" : "")
+                                                   onchange="this.form.submit();" />
+                                            <span class="badge @(item.IsActive ? "bg-success" : "bg-secondary") ms-1">
+                                                @(item.IsActive ? "Active" : "Inactive")
+                                            </span>
+                                        </div>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="badge @(item.IsActive ? "bg-success" : "bg-secondary")">
+                                        @(item.IsActive ? "Active" : "Inactive")
+                                    </span>
+                                }
+                            </td>
+                            <td class="pe-4">
+                                <div class="btn-group gap-1">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white rounded px-3">Details</a>
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning rounded px-3">Edit</a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger rounded px-3">Delete</a>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-4">
+        <div class="text-muted fs-6">
+            Page <strong class="text-dark">@Model?.PageIndex</strong> of <strong class="text-dark">@Model.TotalPages</strong>
+        </div>
+        <nav>
+            <ul class="pagination mb-0">
+                <li class="page-item @(!Model.HasPreviousPage ? "disabled" : "")">
+                    <a class="page-link shadow-sm rounded-pill px-3 me-2"
+                       asp-action="Index"
+                       asp-route-searchTerm="@ViewBag.SearchTerm"
+                       asp-route-pageIndex="@(Model.PageIndex - 1)">Previous</a>
+                </li>
+
+                <li class="page-item @(!Model.HasNextPage ? "disabled" : "")">
+                    <a class="page-link shadow-sm rounded-pill px-3"
+                       asp-action="Index"
+                       asp-route-searchTerm="@ViewBag.SearchTerm"
+                       asp-route-pageIndex="@(Model.PageIndex + 1)">Next</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>

@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="container mt-5 text-center">
+    <div class="card p-5 shadow border-0 col-md-6 offset-md-3 bg-white">
+        <h1 class="display-4 text-danger mb-3">⛔ Access Denied</h1>
+
+        <p class="lead text-dark">
+            Sorry <strong class="text-primary">@User.Identity?.Name</strong>, you do not have permission to view or perform operations on this page.
+        </p>
+
+        <p class="text-muted">Only users with the <span class="badge bg-danger">Admin</span> role can access this module.</p>
+        <div class="mt-4">
+            <a asp-controller="Employee" asp-action="Index" class="btn btn-primary btn-lg rounded-pill px-4">Back to Employee List</a>
+        </div>
+    </div>
+</div>
